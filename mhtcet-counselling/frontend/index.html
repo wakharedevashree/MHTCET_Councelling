@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VidyaPath – MHT-CET AI Counselling</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --emerald:    #059669;
+      --emerald-lt: #10b981;
+      --emerald-dk: #047857;
+      --gold:       #f59e0b;
+      --gold-lt:    #fbbf24;
+      --cream:      #fefce8;
+      --ink:        #0f172a;
+      --slate:      #475569;
+      --muted:      #94a3b8;
+      --white:      #ffffff;
+      --border:     rgba(15,23,42,0.08);
+      --card:       #ffffff;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc;color:var(--ink);overflow-x:hidden;}
+
+    /* NAV */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:200;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:1rem 5%;
+      background:rgba(255,255,255,0.92);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+    }
+    .logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:0.4rem;}
+    .logo-dot{width:8px;height:8px;background:var(--emerald);border-radius:50%;display:inline-block;animation:breathe 2s ease infinite;}
+    @keyframes breathe{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.4);opacity:0.7;}}
+    .nav-links{display:flex;gap:2.5rem;list-style:none;}
+    .nav-links a{font-size:0.88rem;font-weight:500;color:var(--slate);text-decoration:none;transition:color 0.2s;}
+    .nav-links a:hover{color:var(--emerald);}
+    .nav-cta{display:flex;gap:0.7rem;align-items:center;}
+    .btn-ghost{padding:0.5rem 1.3rem;border:1.5px solid var(--border);background:transparent;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:600;color:var(--ink);border-radius:8px;cursor:pointer;text-decoration:none;transition:all 0.2s;}
+    .btn-ghost:hover{border-color:var(--emerald);color:var(--emerald);}
+    .btn-cta{padding:0.5rem 1.4rem;background:var(--emerald);border:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:600;color:white;border-radius:8px;cursor:pointer;text-decoration:none;transition:all 0.2s;box-shadow:0 2px 12px rgba(5,150,105,0.3);}
+    .btn-cta:hover{background:var(--emerald-dk);transform:translateY(-1px);box-shadow:0 6px 20px rgba(5,150,105,0.35);}
+
+    /* HERO */
+    .hero{
+      min-height:100vh;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;text-align:center;padding:7rem 5% 5rem;
+      position:relative;overflow:hidden;
+      background:linear-gradient(160deg,#f0fdf4 0%,#fefce8 40%,#f0fdf4 100%);
+    }
+    .hero-bg-circle{
+      position:absolute;width:600px;height:600px;border-radius:50%;
+      background:radial-gradient(circle,rgba(5,150,105,0.07) 0%,transparent 70%);
+      top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+    }
+    .hero-bg-circle2{
+      position:absolute;width:300px;height:300px;border-radius:50%;
+      background:radial-gradient(circle,rgba(245,158,11,0.08) 0%,transparent 70%);
+      top:20%;right:10%;pointer-events:none;
+    }
+
+    .hero-chip{
+      display:inline-flex;align-items:center;gap:0.5rem;
+      background:rgba(5,150,105,0.1);border:1px solid rgba(5,150,105,0.25);
+      color:var(--emerald-dk);font-size:0.78rem;font-weight:700;
+      padding:0.35rem 1rem;border-radius:50px;margin-bottom:2rem;
+      letter-spacing:0.06em;text-transform:uppercase;
+      animation:fadeUp 0.6s ease both;
+    }
+    .hero-chip::before{content:'✦';font-size:0.7rem;}
+
+    h1{
+      font-family:'Playfair Display',serif;font-weight:900;
+      font-size:clamp(2.8rem,6vw,5.5rem);line-height:1.05;
+      color:var(--ink);max-width:860px;margin-bottom:1.5rem;
+      animation:fadeUp 0.7s 0.1s ease both;
+    }
+    h1 em{color:var(--emerald);font-style:italic;}
+    h1 .gold{color:var(--gold);}
+
+    .hero-sub{
+      font-size:1.1rem;color:var(--slate);max-width:540px;
+      line-height:1.75;margin-bottom:2.5rem;font-weight:400;
+      animation:fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-btns{
+      display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+      animation:fadeUp 0.7s 0.3s ease both;
+    }
+    .btn-hero{padding:0.85rem 2.2rem;font-size:0.95rem;font-weight:700;border-radius:10px;text-decoration:none;}
+    .btn-hero-primary{background:var(--emerald);color:white;border:none;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 20px rgba(5,150,105,0.35);}
+    .btn-hero-primary:hover{background:var(--emerald-dk);transform:translateY(-2px);box-shadow:0 8px 28px rgba(5,150,105,0.4);}
+    .btn-hero-outline{background:white;color:var(--ink);border:1.5px solid var(--border);cursor:pointer;transition:all 0.2s;}
+    .btn-hero-outline:hover{border-color:var(--emerald);color:var(--emerald);}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+    /* PREVIEW CARD */
+    .preview-wrap{
+      margin-top:4rem;
+      animation:fadeUp 0.8s 0.4s ease both;
+      position:relative;z-index:1;
+    }
+    .preview-card{
+      background:white;border-radius:20px;padding:1.5rem 1.8rem;
+      box-shadow:0 20px 60px rgba(15,23,42,0.1),0 4px 16px rgba(15,23,42,0.05);
+      max-width:420px;width:100%;border:1px solid var(--border);
+      text-align:left;
+    }
+    .preview-hdr{
+      font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+      color:var(--muted);margin-bottom:1rem;padding-bottom:0.8rem;
+      border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.4rem;
+    }
+    .preview-hdr::before{content:'🔮';}
+    .c-row{display:flex;align-items:center;justify-content:space-between;padding:0.65rem 0;border-bottom:1px solid rgba(15,23,42,0.04);}
+    .c-row:last-child{border:none;}
+    .c-name{font-size:0.85rem;font-weight:600;color:var(--ink);}
+    .c-pill{font-size:0.72rem;font-weight:700;padding:0.22rem 0.65rem;border-radius:50px;}
+    .safe{background:rgba(5,150,105,0.1);color:var(--emerald-dk);}
+    .mod{background:rgba(245,158,11,0.1);color:#92400e;}
+    .dream{background:rgba(239,68,68,0.1);color:#991b1b;}
+
+    /* STATS */
+    .stats-bar{
+      display:flex;gap:3rem;margin-top:4rem;flex-wrap:wrap;justify-content:center;
+      animation:fadeUp 0.7s 0.5s ease both;
+    }
+    .stat{text-align:center;}
+    .stat-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--emerald);}
+    .stat-l{font-size:0.8rem;color:var(--muted);margin-top:0.2rem;font-weight:500;}
+    .stat-div{width:1px;background:var(--border);align-self:stretch;}
+
+    /* FEATURES */
+    .features{padding:6rem 5%;background:var(--ink);}
+    .sec-chip{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--emerald-lt);margin-bottom:0.8rem;}
+    .sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:white;margin-bottom:3rem;max-width:520px;line-height:1.2;}
+    .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);}
+    .feat-card{background:var(--ink);padding:2.2rem;transition:background 0.3s;}
+    .feat-card:hover{background:#1e293b;}
+    .feat-icon{width:44px;height:44px;background:rgba(5,150,105,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.2rem;border:1px solid rgba(5,150,105,0.2);}
+    .feat-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:white;margin-bottom:0.6rem;}
+    .feat-card p{font-size:0.85rem;line-height:1.7;color:rgba(255,255,255,0.5);}
+
+    /* HOW */
+    .how{padding:6rem 5%;background:white;}
+    .steps{display:flex;gap:2rem;margin-top:3rem;flex-wrap:wrap;}
+    .step{flex:1;min-width:200px;position:relative;}
+    .step-n{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:rgba(5,150,105,0.1);line-height:1;margin-bottom:0.4rem;}
+    .step h4{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:0.4rem;color:var(--ink);}
+    .step p{font-size:0.85rem;color:var(--slate);line-height:1.65;}
+    .step-arrow{position:absolute;right:-1.2rem;top:1rem;font-size:1.2rem;color:rgba(5,150,105,0.3);}
+
+    /* CTA */
+    .cta-sec{
+      padding:5rem 5%;
+      background:linear-gradient(135deg,var(--emerald-dk) 0%,var(--emerald) 100%);
+      display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;
+    }
+    .cta-sec h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:white;max-width:500px;line-height:1.3;}
+    .cta-sec h2 span{color:var(--gold-lt);}
+
+    /* FOOTER */
+    footer{background:var(--ink);color:rgba(255,255,255,0.4);padding:2.5rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.82rem;}
+    .f-logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:white;text-decoration:none;}
+    .f-logo span{color:var(--emerald-lt);}
+
+    @media(max-width:768px){
+      nav{padding:1rem 4%;}
+      .nav-links{display:none;}
+      .features,.how{padding:4rem 4%;}
+      .cta-sec{padding:3.5rem 4%;flex-direction:column;}
+      footer{padding:2rem 4%;flex-direction:column;text-align:center;}
+      .step-arrow{display:none;}
+      .stat-div{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo"><span class="logo-dot"></span>VidyaPath</a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-ghost">Login</a>
+    <a href="signup.html" class="btn-cta">Get Started →</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle2"></div>
+  <div class="hero-chip">AI-Powered · MHT-CET 2026 · Maharashtra</div>
+  <h1>Your <em>Perfect College</em><br>Predicted by <span class="gold">AI</span></h1>
+  <p class="hero-sub">Enter your percentile, category and branch preference — our model predicts cutoffs and ranks your top 30 college matches with admission probability.</p>
+  <div class="hero-btns">
+    <a href="signup.html" class="btn-hero btn-hero-primary">Start for Free →</a>
+    <a href="#how" class="btn-hero btn-hero-outline">See How It Works</a>
+  </div>
+
+  <div class="preview-wrap">
+    <div class="preview-card">
+      <div class="preview-hdr">AI Prediction Preview — Computer Engineering · OPEN</div>
+      <div class="c-row"><span class="c-name">VJTI Mumbai</span><span class="c-pill safe">94% Safe ✓</span></div>
+      <div class="c-row"><span class="c-name">COEP Pune</span><span class="c-pill safe">88% Safe ✓</span></div>
+      <div class="c-row"><span class="c-name">PICT Pune</span><span class="c-pill mod">72% Moderate</span></div>
+      <div class="c-row"><span class="c-name">MIT WPU Pune</span><span class="c-pill mod">61% Moderate</span></div>
+      <div class="c-row"><span class="c-name">IIT Bombay</span><span class="c-pill dream">34% Dream</span></div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-n">3,000+</div><div class="stat-l">College-Branch Combos</div></div>
+    <div class="stat-div"></div>
+    <div class="stat"><div class="stat-n">23,919</div><div class="stat-l">Historical CAP Records</div></div>
+    <div class="stat-div"></div>
+    <div class="stat"><div class="stat-n">95%+</div><div class="stat-l">Prediction Accuracy</div></div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="sec-chip">What We Offer</div>
+  <h2 class="sec-title">Everything for smarter MHT-CET counselling</h2>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-icon">🎯</div><h3>Admission Predictor</h3><p>Enter college + branch + your rank. Get precise cutoff prediction and admission probability with SAFE / MODERATE / DREAM classification.</p></div>
+    <div class="feat-card"><div class="feat-icon">🏛️</div><h3>Top 30 Recommender</h3><p>AI-ranked top 30 colleges for your preferred branch, category and percentile — sorted by admission probability across all CAP rounds.</p></div>
+    <div class="feat-card"><div class="feat-icon">🔗</div><h3>Similar Colleges</h3><p>Discovered a college you like? Find similar colleges by cutoff trend using our KMeans clustering engine trained on historical data.</p></div>
+    <div class="feat-card"><div class="feat-icon">🤖</div><h3>AI Counselling Assistant</h3><p>Ask anything about MHT-CET — rounds, categories, documents, preferences. Our RAG assistant answers from real CAP data.</p></div>
+    <div class="feat-card"><div class="feat-icon">📊</div><h3>Cutoff Trend Analysis</h3><p>Year-on-year cutoff trends for any college and branch — make data-driven decisions about your final preference list.</p></div>
+    <div class="feat-card"><div class="feat-icon">💾</div><h3>Save & Compare</h3><p>Create an account to save recommendation results across different rounds and preference combinations for easy comparison.</p></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="sec-chip" style="color:var(--emerald);">Process</div>
+  <h2 class="sec-title" style="color:var(--ink);">From percentile to perfect college in 3 steps</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">01</div>
+      <h4>Create Your Profile</h4>
+      <p>Sign up and enter your MHT-CET rank, percentile, category and preferred branch — takes 30 seconds.</p>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="step">
+      <div class="step-n">02</div>
+      <h4>Run AI Prediction</h4>
+      <p>Our XGBoost model predicts cutoffs and calculates your admission probability for every matching college.</p>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="step">
+      <div class="step-n">03</div>
+      <h4>Build Your List</h4>
+      <p>Get your Top 30 list, explore similar colleges, chat with the AI assistant and finalize your preference order.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta-sec">
+  <h2>Start your counselling journey<br><span>the smarter way.</span></h2>
+  <a href="signup.html" class="btn-hero btn-hero-outline" style="background:white;color:var(--emerald-dk);border-color:white;">Create Free Account →</a>
+</div>
+
+<footer>
+  <a href="index.html" class="f-logo">Vidya<span>Path</span></a>
+  <div>Built for MHT-CET students across Maharashtra 🇮🇳</div>
+  <div>© 2026 VidyaPath · All rights reserved</div>
+</footer>
+
+</body>
+</html>

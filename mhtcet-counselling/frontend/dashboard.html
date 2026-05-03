@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – VidyaPath</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--em:#059669;--em-lt:#10b981;--em-dk:#047857;--gold:#f59e0b;--gold-lt:#fbbf24;--ink:#0f172a;--slate:#475569;--muted:#94a3b8;--border:rgba(15,23,42,0.08);--error:#ef4444;--success:#10b981;--sidebar:#0a0f1e;--card:#ffffff;--bg:#f0f4f8;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);display:flex;min-height:100vh;overflow-x:hidden;}
+    .sidebar{width:256px;background:var(--sidebar);min-height:100vh;display:flex;flex-direction:column;position:fixed;top:0;left:0;z-index:100;box-shadow:4px 0 24px rgba(0,0,0,0.15);}
+    .sidebar::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(5,150,105,0.15) 0%,transparent 65%);bottom:-80px;left:-80px;animation:orbFloat 6s ease-in-out infinite;pointer-events:none;}
+    @keyframes orbFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-20px) scale(1.05);}}
+    .s-logo{padding:1.8rem 1.5rem 1rem;font-family:'Playfair Display',serif;font-weight:900;font-size:1.35rem;color:white;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:0.6rem;position:relative;z-index:1;}
+    .s-logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--em),var(--em-lt));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;animation:logoPulse 3s ease infinite;}
+    @keyframes logoPulse{0%,100%{box-shadow:0 4px 12px rgba(5,150,105,0.4);}50%{box-shadow:0 4px 24px rgba(5,150,105,0.7);}}
+    .s-logo span{color:#6ee7b7;}
+    .s-user{padding:1rem 1.5rem;display:flex;align-items:center;gap:0.75rem;border-bottom:1px solid rgba(255,255,255,0.05);position:relative;z-index:1;}
+    .s-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--em),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;color:white;flex-shrink:0;}
+    .s-name{color:white;font-size:0.83rem;font-weight:600;}.s-email{color:rgba(255,255,255,0.28);font-size:0.7rem;margin-top:1px;}
+    .s-nav{flex:1;padding:0.8rem 0;position:relative;z-index:1;}
+    .s-sec{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.18);padding:0.7rem 1.5rem 0.25rem;font-weight:700;}
+    .s-item{display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.5rem;color:rgba(255,255,255,0.45);font-size:0.84rem;font-weight:500;cursor:pointer;transition:all 0.25s;border-left:3px solid transparent;text-decoration:none;}
+    .s-item:hover{color:white;background:rgba(255,255,255,0.04);}
+    .s-item.active{color:white;border-left-color:var(--em-lt);background:rgba(5,150,105,0.1);}
+    .s-item.active .ic-wrap{background:rgba(5,150,105,0.2);color:var(--em-lt);}
+    .ic-wrap{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;background:rgba(255,255,255,0.05);transition:all 0.25s;flex-shrink:0;}
+    .s-item:hover .ic-wrap{background:rgba(255,255,255,0.08);}
+    .s-bottom{padding:1rem 1.5rem;border-top:1px solid rgba(255,255,255,0.05);position:relative;z-index:1;}
+    .s-logout{display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.28);font-size:0.82rem;cursor:pointer;transition:all 0.2s;padding:0.5rem 0;}
+    .s-logout:hover{color:#fca5a5;}
+    .main{margin-left:256px;flex:1;padding:2rem 2.5rem;animation:mainFadeIn 0.5s ease both;}
+    @keyframes mainFadeIn{from{opacity:0;transform:translateX(10px);}to{opacity:1;transform:translateX(0);}}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;}
+    .page-title{font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:700;color:var(--ink);}
+    .page-title span{color:var(--em);}
+    .time-badge{background:white;border:1px solid var(--border);border-radius:50px;padding:0.35rem 0.9rem;font-size:0.76rem;font-weight:600;color:var(--slate);display:flex;align-items:center;gap:0.4rem;}
+    .time-dot{width:6px;height:6px;background:var(--em-lt);border-radius:50%;animation:blink 2s infinite;}
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+    .tab-panel{display:none;}
+    .tab-panel.active{display:block;animation:tabIn 0.35s cubic-bezier(0.4,0,0.2,1) both;}
+    @keyframes tabIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+    .banner{background:linear-gradient(135deg,#064e3b 0%,#065f46 40%,#047857 100%);border-radius:20px;padding:1.8rem 2rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.5rem;border:1px solid rgba(255,255,255,0.06);position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(5,150,105,0.2);}
+    .banner-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+    .bp{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(110,231,183,0.4);animation:particleFloat var(--dur,6s) ease-in-out infinite;left:var(--x,50%);top:var(--y,50%);animation-delay:var(--d,0s);}
+    @keyframes particleFloat{0%,100%{transform:translateY(0) translateX(0) scale(1);opacity:0.4;}33%{transform:translateY(-20px) translateX(10px) scale(1.2);opacity:0.7;}66%{transform:translateY(-10px) translateX(-8px) scale(0.8);opacity:0.3;}}
+    .banner::before{content:'';position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,0.12) 0%,transparent 65%);right:-60px;top:-60px;}
+    .b-avatar{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,0.12);border:2px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.5rem;color:white;flex-shrink:0;position:relative;z-index:1;animation:avatarGlow 4s ease infinite;}
+    @keyframes avatarGlow{0%,100%{box-shadow:0 4px 16px rgba(0,0,0,0.2);}50%{box-shadow:0 4px 24px rgba(110,231,183,0.3);}}
+    .b-info{position:relative;z-index:1;}
+    .b-info h2{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:white;margin-bottom:0.2rem;}
+    .b-info p{font-size:0.82rem;color:rgba(255,255,255,0.5);}
+    .b-tags{display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.55rem;}
+    .b-tag{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.85);font-size:0.71rem;font-weight:600;padding:0.18rem 0.6rem;border-radius:50px;}
+    .b-tag.gold{background:rgba(245,158,11,0.2);border-color:rgba(245,158,11,0.35);color:#fde68a;}
+    .incomplete{background:linear-gradient(135deg,rgba(245,158,11,0.07),rgba(245,158,11,0.04));border:1px solid rgba(245,158,11,0.2);border-radius:12px;padding:0.8rem 1.1rem;font-size:0.82rem;color:#92400e;margin-bottom:1.5rem;display:none;align-items:center;gap:0.5rem;}
+    .incomplete a{color:var(--em-dk);font-weight:700;cursor:pointer;text-decoration:underline;}
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.8rem;}
+    .stat-card{background:var(--card);border-radius:14px;padding:1.3rem 1.4rem;border:1px solid var(--border);position:relative;overflow:hidden;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);animation:statIn 0.5s ease both;}
+    .stat-card:nth-child(1){animation-delay:0.05s;}.stat-card:nth-child(2){animation-delay:0.1s;}.stat-card:nth-child(3){animation-delay:0.15s;}.stat-card:nth-child(4){animation-delay:0.2s;}
+    @keyframes statIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+    .stat-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(5,150,105,0.12);border-color:rgba(5,150,105,0.2);}
+    .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--em),var(--em-lt),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);}
+    .stat-card:hover::before{transform:scaleX(1);}
+    .stat-card .lbl{font-size:0.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.5rem;}
+    .stat-card .val{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--ink);}
+    .stat-card .val.filled{color:var(--em);}
+    .stat-card .sub{font-size:0.71rem;color:var(--em);margin-top:0.25rem;font-weight:600;}
+    .stat-card .stat-icon{position:absolute;right:1.2rem;top:1.2rem;width:36px;height:36px;border-radius:10px;background:rgba(5,150,105,0.08);display:flex;align-items:center;justify-content:center;font-size:1rem;}
+    .form-card{background:var(--card);border-radius:16px;padding:1.8rem;border:1px solid var(--border);margin-bottom:1.5rem;}
+    .form-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:1.4rem;padding-bottom:0.9rem;border-bottom:1px solid var(--border);}
+    .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+    .hc{position:relative;border-radius:16px;padding:1.6rem;cursor:pointer;overflow:hidden;transition:all 0.35s cubic-bezier(0.4,0,0.2,1);border:1.5px solid transparent;animation:hcIn 0.5s ease both;}
+    .hc:nth-child(1){animation-delay:0.1s;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#bbf7d0;}
+    .hc:nth-child(2){animation-delay:0.15s;background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fde68a;}
+    .hc:nth-child(3){animation-delay:0.2s;background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#bfdbfe;}
+    .hc:nth-child(4){animation-delay:0.25s;background:linear-gradient(135deg,#fdf4ff,#fae8ff);border-color:#e9d5ff;}
+    @keyframes hcIn{from{opacity:0;transform:scale(0.95);}to{opacity:1;transform:scale(1);}}
+    .hc:hover{transform:translateY(-6px) scale(1.01);}
+    .hc:nth-child(1):hover{box-shadow:0 20px 40px rgba(5,150,105,0.15);border-color:var(--em);}
+    .hc:nth-child(2):hover{box-shadow:0 20px 40px rgba(245,158,11,0.15);border-color:var(--gold);}
+    .hc:nth-child(3):hover{box-shadow:0 20px 40px rgba(59,130,246,0.15);border-color:#3b82f6;}
+    .hc:nth-child(4):hover{box-shadow:0 20px 40px rgba(168,85,247,0.15);border-color:#a855f7;}
+    .hc::before{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);transform:skewX(-20deg);transition:left 0.6s ease;pointer-events:none;}
+    .hc:hover::before{left:120%;}
+    .hc-icon-wrap{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);position:relative;z-index:1;}
+    .hc:nth-child(1) .hc-icon-wrap{background:rgba(5,150,105,0.15);box-shadow:0 4px 14px rgba(5,150,105,0.2);}
+    .hc:nth-child(2) .hc-icon-wrap{background:rgba(245,158,11,0.15);box-shadow:0 4px 14px rgba(245,158,11,0.2);}
+    .hc:nth-child(3) .hc-icon-wrap{background:rgba(59,130,246,0.12);box-shadow:0 4px 14px rgba(59,130,246,0.15);}
+    .hc:nth-child(4) .hc-icon-wrap{background:rgba(168,85,247,0.12);box-shadow:0 4px 14px rgba(168,85,247,0.15);}
+    .hc:hover .hc-icon-wrap{transform:scale(1.15) rotate(-5deg);}
+    .hc h4{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:0.4rem;color:var(--ink);position:relative;z-index:1;}
+    .hc p{font-size:0.81rem;color:var(--slate);line-height:1.55;position:relative;z-index:1;}
+    .hc-arrow{position:absolute;bottom:1.2rem;right:1.2rem;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;background:rgba(0,0,0,0.06);transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);color:var(--slate);}
+    .hc:hover .hc-arrow{transform:translateX(4px) scale(1.1);background:rgba(0,0,0,0.1);}
+    .hc-badge{position:absolute;top:1rem;right:1rem;font-size:0.65rem;font-weight:700;padding:0.18rem 0.5rem;border-radius:50px;text-transform:uppercase;letter-spacing:0.05em;}
+    .hc:nth-child(1) .hc-badge{background:rgba(5,150,105,0.15);color:var(--em-dk);}
+    .hc:nth-child(2) .hc-badge{background:rgba(245,158,11,0.15);color:#92400e;}
+    .hc:nth-child(3) .hc-badge{background:rgba(59,130,246,0.12);color:#1d4ed8;}
+    .hc:nth-child(4) .hc-badge{background:rgba(168,85,247,0.12);color:#7e22ce;}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;}
+    .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.9rem;}
+    .field{margin-bottom:0;}
+    label{display:block;font-size:0.7rem;font-weight:700;color:var(--ink);margin-bottom:0.3rem;text-transform:uppercase;letter-spacing:0.05em;}
+    input,select{width:100%;padding:0.62rem 0.9rem;border:1.5px solid var(--border);border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.85rem;background:#f8fafc;color:var(--ink);outline:none;transition:all 0.2s;}
+    input:focus,select:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(5,150,105,0.1);background:white;transform:translateY(-1px);}
+    input::placeholder{color:var(--muted);}
+    .btn-run{display:inline-flex;align-items:center;gap:0.5rem;padding:0.68rem 1.8rem;background:linear-gradient(135deg,var(--em),var(--em-lt));border:none;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:700;color:white;cursor:pointer;transition:all 0.25s;margin-top:1rem;box-shadow:0 3px 14px rgba(5,150,105,0.3);position:relative;overflow:hidden;}
+    .btn-run::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left 0.4s;}
+    .btn-run:hover::before{left:100%;}
+    .btn-run:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 20px rgba(5,150,105,0.4);}
+    .btn-run:disabled{opacity:0.5;cursor:not-allowed;}
+    .results-card{background:var(--card);border-radius:16px;padding:1.8rem;border:1px solid var(--border);display:none;animation:slideUp 0.4s cubic-bezier(0.4,0,0.2,1) both;}
+    @keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+    .results-card.show{display:block;}
+    .results-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:1.3rem;}
+    .pred-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.3rem;}
+    .pred-box{background:#f8fafc;border-radius:12px;padding:1.2rem;text-align:center;border:1px solid var(--border);transition:all 0.3s;animation:predBoxIn 0.4s ease both;}
+    .pred-box:nth-child(1){animation-delay:0.05s;}.pred-box:nth-child(2){animation-delay:0.1s;}.pred-box:nth-child(3){animation-delay:0.15s;}
+    @keyframes predBoxIn{from{opacity:0;scale:0.9;}to{opacity:1;scale:1;}}
+    .pred-box:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.06);}
+    .pred-box .pl{font-size:0.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;}
+    .pred-box .pv{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--ink);}
+    .pred-box.hl{background:linear-gradient(135deg,rgba(5,150,105,0.07),rgba(16,185,129,0.03));border-color:rgba(5,150,105,0.2);}
+    .pred-box.hl .pv{background:linear-gradient(135deg,var(--em-dk),var(--em-lt));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.5rem 1.2rem;border-radius:50px;font-weight:700;font-size:0.85rem;animation:badgeIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;}
+    @keyframes badgeIn{from{opacity:0;scale:0.7;}to{opacity:1;scale:1;}}
+    .b-safe{background:rgba(5,150,105,0.1);color:var(--em-dk);border:1px solid rgba(5,150,105,0.2);}
+    .b-mod{background:rgba(245,158,11,0.1);color:#92400e;border:1px solid rgba(245,158,11,0.2);}
+    .b-dream{background:rgba(239,68,68,0.1);color:#991b1b;border:1px solid rgba(239,68,68,0.18);}
+    .ctable{width:100%;border-collapse:collapse;font-size:0.82rem;}
+    .ctable th{text-align:left;font-size:0.67rem;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0.55rem 0.8rem;border-bottom:1px solid var(--border);}
+    .ctable td{padding:0.72rem 0.8rem;border-bottom:1px solid rgba(15,23,42,0.04);color:var(--ink);transition:background 0.15s;}
+    .ctable tr:last-child td{border:none;}
+    .ctable tbody tr{animation:rowIn 0.3s ease both;}
+    .ctable tbody tr:nth-child(1){animation-delay:0.05s;}.ctable tbody tr:nth-child(2){animation-delay:0.08s;}.ctable tbody tr:nth-child(3){animation-delay:0.11s;}
+    @keyframes rowIn{from{opacity:0;transform:translateX(-8px);}to{opacity:1;transform:translateX(0);}}
+    .ctable tr:hover td{background:#f0fdf4;}
+    .pill{display:inline-block;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.71rem;font-weight:700;}
+    .p-safe{background:rgba(5,150,105,0.1);color:var(--em-dk);}.p-mod{background:rgba(245,158,11,0.1);color:#92400e;}.p-dream{background:rgba(239,68,68,0.1);color:#991b1b;}
+    .loading-box{text-align:center;padding:3rem;color:var(--muted);font-size:0.88rem;}
+    .spin-ring{width:40px;height:40px;border:3px solid rgba(5,150,105,0.15);border-top-color:var(--em);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 1rem;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .chat-wrap{height:440px;display:flex;flex-direction:column;}
+    .chat-msgs{flex:1;overflow-y:auto;padding:1rem;background:linear-gradient(180deg,#f8fafc,#f0fdf4);border-radius:12px;margin-bottom:0.9rem;border:1px solid var(--border);}
+    .chat-msgs::-webkit-scrollbar{width:4px;}.chat-msgs::-webkit-scrollbar-thumb{background:rgba(5,150,105,0.2);border-radius:2px;}
+    .msg{margin-bottom:0.9rem;animation:msgIn 0.3s cubic-bezier(0.4,0,0.2,1) both;}
+    @keyframes msgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+    .msg .bbl{max-width:78%;padding:0.78rem 1rem;border-radius:14px;font-size:0.85rem;line-height:1.6;}
+    .msg.user{display:flex;justify-content:flex-end;}.msg.user .bbl{background:linear-gradient(135deg,var(--em),var(--em-lt));color:white;border-bottom-right-radius:4px;box-shadow:0 3px 12px rgba(5,150,105,0.25);}
+    .msg.bot .bbl{background:white;color:var(--ink);border:1px solid var(--border);border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,0.04);}
+    .chat-row{display:flex;gap:0.7rem;}.chat-row input{flex:1;}
+    .btn-send{padding:0.62rem 1.3rem;background:linear-gradient(135deg,var(--em),var(--em-lt));border:none;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.85rem;color:white;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+    .btn-send:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(5,150,105,0.35);}
+    .alert{padding:0.7rem 1rem;border-radius:8px;font-size:0.82rem;margin-bottom:0.9rem;display:none;animation:alertIn 0.3s ease both;}
+    @keyframes alertIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+    .alert.error{background:rgba(239,68,68,0.06);color:#b91c1c;border:1px solid rgba(239,68,68,0.15);display:flex;align-items:center;gap:0.5rem;}
+    .alert.error::before{content:'⚠️';}
+    .alert.info,.alert.success{background:rgba(5,150,105,0.07);color:var(--em-dk);border:1px solid rgba(5,150,105,0.2);display:flex;align-items:center;gap:0.5rem;}
+    .alert.info::before,.alert.success::before{content:'✅';}
+    @media(max-width:900px){.main{margin-left:0;padding:1.5rem;}.sidebar{transform:translateX(-100%);}.stats-row,.home-grid{grid-template-columns:1fr 1fr;}.g2,.g3{grid-template-columns:1fr;}.pred-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<aside class="sidebar">
+  <a href="index.html" class="s-logo"><div class="s-logo-icon">🎓</div>Vidya<span>Path</span></a>
+  <div class="s-user"><div class="s-avatar" id="sAvatar">?</div><div><div class="s-name" id="sName">Loading...</div><div class="s-email" id="sEmail">...</div></div></div>
+  <nav class="s-nav">
+    <div class="s-sec">Main</div>
+    <a class="s-item active" data-tab="home" onclick="switchTab('home')"><div class="ic-wrap">🏠</div>Dashboard</a>
+    <div class="s-sec">AI Tools</div>
+    <a class="s-item" data-tab="predict" onclick="switchTab('predict')"><div class="ic-wrap">🎯</div>Predict Admission</a>
+    <a class="s-item" data-tab="recommend" onclick="switchTab('recommend')"><div class="ic-wrap">🏛️</div>Top 30 Colleges</a>
+    <a class="s-item" data-tab="similar" onclick="switchTab('similar')"><div class="ic-wrap">🔗</div>Similar Colleges</a>
+    <a class="s-item" data-tab="chat" onclick="switchTab('chat')"><div class="ic-wrap">🤖</div>AI Assistant</a>
+    <div class="s-sec">Account</div>
+    <a class="s-item" data-tab="profile" onclick="switchTab('profile')"><div class="ic-wrap">👤</div>My Profile</a>
+  </nav>
+  <div class="s-bottom"><div class="s-logout" onclick="logout()"><span>🚪</span>Logout</div></div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div class="page-title" id="pageTitle">Dashboard <span>Overview</span></div>
+    <div class="time-badge"><div class="time-dot"></div><span id="liveClock">--:--</span></div>
+  </div>
+
+  <div class="tab-panel active" id="tab-home">
+    <div class="banner">
+      <div class="banner-particles" id="bParticles"></div>
+      <div class="b-avatar" id="bAvatar">?</div>
+      <div class="b-info"><h2 id="bName">Welcome!</h2><p id="bEmail">Loading your profile...</p><div class="b-tags" id="bTags"></div></div>
+    </div>
+    <div class="incomplete" id="incompleteBanner">⚠️ Profile incomplete. <a onclick="switchTab('profile')">Fill your rank, percentile & category</a> to unlock better predictions!</div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-icon">📊</div><div class="lbl">Your Percentile</div><div class="val" id="statPct">—</div><div class="sub">MHT-CET Score</div></div>
+      <div class="stat-card"><div class="stat-icon">🏆</div><div class="lbl">Your Rank</div><div class="val" id="statRank">—</div><div class="sub">All India Rank</div></div>
+      <div class="stat-card"><div class="stat-icon">🏷️</div><div class="lbl">Category</div><div class="val" id="statCat">—</div><div class="sub">Admission category</div></div>
+      <div class="stat-card"><div class="stat-icon">📚</div><div class="lbl">Preferred Branch</div><div class="val" style="font-size:0.88rem;padding-top:0.4rem" id="statBr">—</div><div class="sub">Set in profile</div></div>
+    </div>
+    <div class="form-card">
+      <h3>👋 What would you like to do today?</h3>
+      <div class="home-grid">
+        <div class="hc" onclick="switchTab('predict')"><span class="hc-badge">ML Powered</span><div class="hc-icon-wrap">🎯</div><h4>Predict Admission</h4><p>Check your exact admission probability for any college and branch with our XGBoost AI model.</p><div class="hc-arrow">→</div></div>
+        <div class="hc" onclick="switchTab('recommend')"><span class="hc-badge">Top 30</span><div class="hc-icon-wrap">🏛️</div><h4>Get College Recommendations</h4><p>AI-ranked list of the best 30 colleges for your percentile, category and preferred branch.</p><div class="hc-arrow">→</div></div>
+        <div class="hc" onclick="switchTab('similar')"><span class="hc-badge">KMeans</span><div class="hc-icon-wrap">🔗</div><h4>Find Similar Colleges</h4><p>Discover colleges with matching cutoff trends to one you already like using clustering analysis.</p><div class="hc-arrow">→</div></div>
+        <div class="hc" onclick="switchTab('chat')"><span class="hc-badge">RAG AI</span><div class="hc-icon-wrap">🤖</div><h4>AI Counselling Chat</h4><p>Ask anything about MHT-CET — rounds, categories, documents or the entire counselling process.</p><div class="hc-arrow">→</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-predict">
+    <div class="form-card"><h3>🎯 Admission Probability Predictor</h3><div id="palert" class="alert"></div>
+      <div class="g2" style="gap:0.9rem;margin-bottom:0.9rem"><div class="field"><label>Your Rank</label><input type="number" id="p_rank" placeholder="e.g. 1250"/></div><div class="field"><label>Your Percentile</label><input type="number" step="0.01" id="p_percentile" placeholder="e.g. 97.5"/></div></div>
+      <div class="g3" style="gap:0.9rem;margin-bottom:0.9rem"><div class="field"><label>College Code</label><input type="number" id="p_college" placeholder="e.g. 1101"/></div><div class="field"><label>Branch Code</label><input type="number" id="p_branch" placeholder="e.g. 110135610"/></div><div class="field"><label>Target Year</label><input type="number" id="p_year" value="2026"/></div></div>
+      <div class="g3" style="gap:0.9rem;margin-bottom:0.9rem"><div class="field"><label>Category</label><select id="p_cat"><option>OPEN</option><option>SC</option><option>ST</option><option>OBC</option><option>NT1</option><option>NT2</option><option>NT3</option><option>VJ</option><option>EWS</option></select></div><div class="field"><label>Gender</label><select id="p_gen"><option value="GENERAL">Male</option><option value="FEMALE">Female</option><option value="GENERAL">Other</option></select></div><div class="field"><label>Quota</label><select id="p_quota"><option>REGULAR</option><option>TFWS</option><option>PWD</option><option>DEFENCE</option><option>EWS</option></select></div></div>
+      <div class="g3" style="gap:0.9rem"><div class="field"><label>Round</label><select id="p_round"><option value="1">CAP Round 1</option><option value="2">CAP Round 2</option><option value="3">CAP Round 3</option><option value="4">CAP Round 4</option></select></div><div class="field"><label>Stage</label><select id="p_stage"><option value="I">Stage I</option><option value="II">Stage II</option></select></div><div class="field"><label>University Type</label><input type="text" id="p_utype" value="State"/></div></div>
+      <button class="btn-run" onclick="runPredict()">⚡ Run Prediction</button></div>
+    <div class="results-card" id="predict-res"><h3>📊 Prediction Results</h3><div class="pred-grid"><div class="pred-box"><div class="pl">Predicted Cutoff Rank</div><div class="pv" id="res_rank">—</div></div><div class="pred-box"><div class="pl">Predicted Cutoff %ile</div><div class="pv" id="res_pct">—</div></div><div class="pred-box hl"><div class="pl">Admission Probability</div><div class="pv" id="res_prob">—</div></div></div><div id="res_status"></div></div>
+  </div>
+
+  <div class="tab-panel" id="tab-recommend">
+    <div class="form-card"><h3>🏛️ Top 30 College Recommender</h3><div id="ralert" class="alert"></div>
+      <div class="g2" style="gap:0.9rem;margin-bottom:0.9rem"><div class="field"><label>Your Rank</label><input type="number" id="r_rank" placeholder="e.g. 1250"/></div><div class="field"><label>Your Percentile</label><input type="number" step="0.01" id="r_percentile" placeholder="e.g. 97.5"/></div></div>
+      <div class="g2" style="gap:0.9rem;margin-bottom:0.9rem"><div class="field"><label>Preferred Branch</label><input type="text" id="r_branch" placeholder="e.g. computer or electrical"/></div><div class="field"><label>Category</label><select id="r_cat"><option>OPEN</option><option>SC</option><option>ST</option><option>OBC</option><option>NT1</option><option>NT2</option><option>NT3</option><option>VJ</option><option>EWS</option></select></div></div>
+      <div class="g3" style="gap:0.9rem"><div class="field"><label>Gender</label><select id="r_gen"><option value="GENERAL">Male</option><option value="FEMALE">Female</option><option value="GENERAL">Other</option></select></div><div class="field"><label>Quota</label><select id="r_quota"><option>REGULAR</option><option>TFWS</option><option>PWD</option><option>DEFENCE</option><option>EWS</option></select></div><div class="field"><label>Round</label><select id="r_round"><option value="1">CAP 1</option><option value="2">CAP 2</option><option value="3">CAP 3</option><option value="4">CAP 4</option></select></div><div class="field"><label>Stage</label><select id="r_stage"><option value="I">Stage I</option><option value="II">Stage II</option></select></div><div class="field"><label>Year</label><input type="number" id="r_year" value="2026"/></div><div class="field"><label>University Type</label><input type="text" id="r_utype" value="State"/></div></div>
+      <button class="btn-run" onclick="runRecommend()">🏆 Get Top 30 Colleges</button></div>
+    <div class="results-card" id="recommend-res"><h3>🏆 Top 30 Recommended Colleges</h3><div id="rec-table"></div></div>
+  </div>
+
+  <div class="tab-panel" id="tab-similar">
+    <div class="form-card"><h3>🔗 Similar College Finder</h3><div id="salert" class="alert"></div>
+      <div class="g2" style="gap:0.9rem"><div class="field"><label>College Name (partial ok)</label><input type="text" id="s_college" placeholder="e.g. Shegaon or Engineering Mumbai"/></div><div class="field"><label>Number of Results</label><input type="number" id="s_topn" value="5" min="1" max="20"/></div></div>
+      <button class="btn-run" onclick="runSimilar()">🔍 Find Similar Colleges</button></div>
+    <div class="results-card" id="similar-res"><h3>🔗 Similar Colleges</h3><div id="sim-table"></div></div>
+  </div>
+
+  <div class="tab-panel" id="tab-chat">
+    <div class="form-card"><h3>🤖 AI Counselling Assistant</h3>
+      <div class="chat-wrap">
+        <div class="chat-msgs" id="chatMsgs"><div class="msg bot"><div class="bbl">👋 Hello! I'm your MHT-CET counselling assistant. Ask me anything about rounds, categories, cutoffs, filling preferences, or any doubt about the admission process!</div></div></div>
+        <div class="chat-row"><input type="text" id="chatInput" placeholder="Ask about MHT-CET counselling..." onkeydown="if(event.key==='Enter')sendChat()"/><button class="btn-send" onclick="sendChat()">Send →</button></div>
+      </div></div>
+  </div>
+
+  <div class="tab-panel" id="tab-profile">
+    <div class="form-card"><h3>👤 My Profile</h3><div id="prof-alert" class="alert"></div>
+      <div class="g2" style="gap:0.9rem;margin-bottom:0.9rem"><div class="field"><label>Full Name</label><input type="text" id="prof_name"/></div><div class="field"><label>Email</label><input type="email" id="prof_email" disabled style="opacity:0.55"/></div></div>
+      <div class="field" style="margin-bottom:0.9rem"><label>Phone Number</label><input type="tel" id="prof_phone" placeholder="9876543210"/></div>
+      <div style="margin-bottom:0.9rem;font-family:'Playfair Display',serif;font-weight:700;font-size:0.9rem;color:var(--ink);border-top:1px solid var(--border);padding-top:0.9rem">🎓 Student Details</div>
+      <div class="g3" style="gap:0.9rem;margin-bottom:0.9rem"><div class="field"><label>MHT-CET Rank</label><input type="number" id="prof_rank" placeholder="e.g. 1250"/></div><div class="field"><label>Percentile</label><input type="number" step="0.01" id="prof_percentile" placeholder="e.g. 97.5"/></div><div class="field"><label>Category</label><select id="prof_cat"><option value="">Select</option><option>OPEN</option><option>SC</option><option>ST</option><option>OBC</option><option>NT1</option><option>NT2</option><option>NT3</option><option>VJ</option><option>EWS</option></select></div></div>
+      <div class="g2" style="gap:0.9rem"><div class="field"><label>Gender</label><select id="prof_gen"><option value="">Select</option><option value="GENERAL">Male</option><option value="FEMALE">Female</option><option value="GENERAL">Other</option></select></div><div class="field"><label>Preferred Branch</label><input type="text" id="prof_branch" placeholder="e.g. Computer Engineering"/></div></div>
+      <button class="btn-run" onclick="saveProfile()">💾 Save Profile</button></div>
+  </div>
+</main>
+
+<script>
+  const API='http://localhost:5000/api';
+  const token=localStorage.getItem('token');
+  if(!token) window.location.href='login.html';
+  let CU=JSON.parse(localStorage.getItem('user')||'{}');
+
+  // Live clock
+  function updateClock(){const n=new Date();document.getElementById('liveClock').textContent=n.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});}
+  updateClock();setInterval(updateClock,1000);
+
+  // Particles
+  function createParticles(){const c=document.getElementById('bParticles');if(!c)return;for(let i=0;i<12;i++){const p=document.createElement('div');p.className='bp';p.style.cssText=`--x:${Math.random()*100}%;--y:${Math.random()*100}%;--dur:${4+Math.random()*6}s;--d:${Math.random()*4}s;`;c.appendChild(p);}}
+  createParticles();
+
+  async function loadUser(){try{const r=await fetch(`${API}/auth/me`,{headers:{'Authorization':`Bearer ${token}`}});const d=await r.json();if(d.success&&d.user){CU=d.user;localStorage.setItem('user',JSON.stringify(CU));renderUser(CU);}else logout();}catch(e){renderUser(CU);}}
+
+  function renderUser(u){
+    const name=u.name||'Student',email=u.email||'',p=u.profile||{};
+    ['sAvatar','bAvatar'].forEach(id=>document.getElementById(id).textContent=name[0].toUpperCase());
+    document.getElementById('sName').textContent=name;document.getElementById('sEmail').textContent=email;
+    document.getElementById('bName').textContent=`Hello, ${name}! 👋`;document.getElementById('bEmail').textContent=email;
+    const tags=document.getElementById('bTags');tags.innerHTML='';
+    if(p.category)tags.innerHTML+=`<span class="b-tag">${p.category}</span>`;
+    if(p.gender)tags.innerHTML+=`<span class="b-tag">${p.gender==='FEMALE'?'Female':'Male/Other'}</span>`;
+    if(p.preferredBranch)tags.innerHTML+=`<span class="b-tag gold">${p.preferredBranch}</span>`;
+    const sv=(id,v)=>{const el=document.getElementById(id);el.textContent=v||'—';if(v)el.classList.add('filled');};
+    sv('statPct',p.percentile);sv('statRank',p.rank);sv('statCat',p.category);
+    document.getElementById('statBr').textContent=p.preferredBranch||'—';
+    document.getElementById('incompleteBanner').style.display=(p.percentile||p.rank||p.category)?'none':'flex';
+    document.getElementById('prof_name').value=name;document.getElementById('prof_email').value=email;document.getElementById('prof_phone').value=u.phone||'';
+    if(p.rank)document.getElementById('prof_rank').value=p.rank;
+    if(p.percentile)document.getElementById('prof_percentile').value=p.percentile;
+    if(p.category)document.getElementById('prof_cat').value=p.category;
+    if(p.gender)document.getElementById('prof_gen').value=p.gender;
+    if(p.preferredBranch)document.getElementById('prof_branch').value=p.preferredBranch;
+    if(p.rank){document.getElementById('p_rank').value=p.rank;document.getElementById('r_rank').value=p.rank;}
+    if(p.percentile){document.getElementById('p_percentile').value=p.percentile;document.getElementById('r_percentile').value=p.percentile;}
+    if(p.category){document.getElementById('p_cat').value=p.category;document.getElementById('r_cat').value=p.category;}
+    if(p.gender){document.getElementById('p_gen').value=p.gender;document.getElementById('r_gen').value=p.gender;}
+    if(p.preferredBranch)document.getElementById('r_branch').value=p.preferredBranch;
+  }
+  loadUser();
+
+  function switchTab(t){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.s-item').forEach(n=>n.classList.remove('active'));document.getElementById('tab-'+t).classList.add('active');document.querySelector(`[data-tab="${t}"]`).classList.add('active');const titles={home:'Dashboard <span>Overview</span>',predict:'Predict <span>Admission</span>',recommend:'Top 30 <span>Colleges</span>',similar:'<span>Similar</span> Colleges',chat:'AI <span>Assistant</span>',profile:'My <span>Profile</span>'};document.getElementById('pageTitle').innerHTML=titles[t]||t;}
+  const hdrs=()=>({'Content-Type':'application/json','Authorization':`Bearer ${token}`});
+  const setAlert=(id,msg,t)=>{const el=document.getElementById(id);el.textContent=msg;el.className=`alert ${t}`;};
+
+  async function runPredict(){const body={student_rank:+document.getElementById('p_rank').value,student_percentile:+document.getElementById('p_percentile').value,year:+document.getElementById('p_year').value,round_number:+document.getElementById('p_round').value,college_code:+document.getElementById('p_college').value,branch_code:+document.getElementById('p_branch').value,normalized_category:document.getElementById('p_cat').value,gender:document.getElementById('p_gen').value,quota_type:document.getElementById('p_quota').value,stage:document.getElementById('p_stage').value,university_type:document.getElementById('p_utype').value};try{const r=await fetch(`${API}/predict/admission`,{method:'POST',headers:hdrs(),body:JSON.stringify(body)});const d=await r.json();if(d.success){const x=d.data;document.getElementById('res_rank').textContent=x.predicted_rank||'—';document.getElementById('res_pct').textContent=x.predicted_percentile||'—';document.getElementById('res_prob').textContent=(x.probability||0)+'%';const prob=parseFloat(x.probability)||0;let s='';if(prob>=85)s='<span class="badge b-safe">🟢 SAFE OPTION — High chance of admission!</span>';else if(prob>=60)s='<span class="badge b-mod">🟡 MODERATE — Consider filling this preference</span>';else s='<span class="badge b-dream">🔴 DREAM — Low probability, worth a try!</span>';document.getElementById('res_status').innerHTML=s;const rc=document.getElementById('predict-res');rc.classList.add('show');rc.scrollIntoView({behavior:'smooth',block:'nearest'});}else setAlert('palert',d.message||'Prediction failed','error');}catch(e){setAlert('palert','Server error: '+e.message,'error');}}
+
+  async function runRecommend(){const body={student_rank:+document.getElementById('r_rank').value,student_percentile:+document.getElementById('r_percentile').value,year:+document.getElementById('r_year').value,round_number:+document.getElementById('r_round').value,branch_name:document.getElementById('r_branch').value,normalized_category:document.getElementById('r_cat').value,gender:document.getElementById('r_gen').value,quota_type:document.getElementById('r_quota').value,stage:document.getElementById('r_stage').value,university_type:document.getElementById('r_utype').value};const rd=document.getElementById('recommend-res');const td=document.getElementById('rec-table');td.innerHTML=`<div class="loading-box"><div class="spin-ring"></div><p>AI is calculating your personalized recommendations...</p></div>`;rd.classList.add('show');try{const r=await fetch(`${API}/predict/recommend`,{method:'POST',headers:hdrs(),body:JSON.stringify(body)});const d=await r.json();if(d.success&&d.data&&d.data.recommendations&&d.data.recommendations.length>0){const rows=d.data.recommendations;let h='<table class="ctable"><thead><tr><th>#</th><th>College</th><th>Branch</th><th>Prev %</th><th>Predicted %</th><th>Probability</th></tr></thead><tbody>';rows.forEach((row,i)=>{const prob=parseFloat(row['admission_probability (%)'])||0;const pc=prob>=85?'p-safe':prob>=60?'p-mod':'p-dream';h+=`<tr><td style="color:var(--muted);font-weight:600">${i+1}</td><td style="font-weight:600">${row.college_name}</td><td style="color:var(--muted);font-size:0.78rem">${row.branch_name||''}</td><td>${row.previous_year_cutoff_percentile}</td><td><strong>${row.predicted_cutoff_percentile}</strong></td><td><span class="pill ${pc}">${prob}%</span></td></tr>`;});h+='</tbody></table>';td.innerHTML=h;}else{const msg=(d.data&&d.data.message)||d.message||"No results. Try a keyword like 'electrical' or 'computer'.";setAlert('ralert',msg,'error');td.innerHTML='';}}catch(e){setAlert('ralert','Server error: '+e.message,'error');td.innerHTML='';}}
+
+  async function runSimilar(){const body={college_code:document.getElementById('s_college').value.trim(),top_n:+document.getElementById('s_topn').value};const rd=document.getElementById('similar-res');const td=document.getElementById('sim-table');td.innerHTML=`<div class="loading-box"><div class="spin-ring"></div><p>Finding similar colleges...</p></div>`;rd.classList.add('show');try{const r=await fetch(`${API}/predict/similar`,{method:'POST',headers:hdrs(),body:JSON.stringify(body)});const d=await r.json();if(d.success&&d.data&&d.data.similar&&d.data.similar.length>0){const rows=d.data.similar;let h='<table class="ctable"><thead><tr><th>College Name</th><th>Avg Percentile</th><th>Avg Rank</th><th>Stability</th></tr></thead><tbody>';rows.forEach(row=>{h+=`<tr><td style="font-weight:600">${row.college_name}</td><td>${parseFloat(row.avg_percentile).toFixed(2)}</td><td>${Math.round(row.avg_rank)}</td><td>${parseFloat(row.stability_score).toFixed(3)}</td></tr>`;});h+='</tbody></table>';td.innerHTML=h;}else{const avail=d.data&&d.data.available?'<br>Try: '+d.data.available.slice(0,3).join(', '):'';setAlert('salert',(d.data&&d.data.message)||'No results found.'+avail,'error');td.innerHTML='';}}catch(e){setAlert('salert','Server error: '+e.message,'error');}}
+
+  async function sendChat(){const inp=document.getElementById('chatInput');const q=inp.value.trim();if(!q)return;inp.value='';const msgs=document.getElementById('chatMsgs');msgs.innerHTML+=`<div class="msg user"><div class="bbl">${q}</div></div>`;msgs.innerHTML+=`<div class="msg bot" id="typing"><div class="bbl">⏳ Thinking...</div></div>`;msgs.scrollTop=msgs.scrollHeight;try{const r=await fetch(`${API}/predict/ask`,{method:'POST',headers:hdrs(),body:JSON.stringify({query:q})});const d=await r.json();document.getElementById('typing')?.remove();const ans=d.answer||d.message||'Could not get answer.';msgs.innerHTML+=`<div class="msg bot"><div class="bbl">${ans}</div></div>`;msgs.scrollTop=msgs.scrollHeight;}catch(e){document.getElementById('typing')?.remove();msgs.innerHTML+=`<div class="msg bot"><div class="bbl">❌ Server error. Make sure backend is running.</div></div>`;}}
+
+  async function saveProfile(){const profile={rank:+document.getElementById('prof_rank').value||undefined,percentile:+document.getElementById('prof_percentile').value||undefined,category:document.getElementById('prof_cat').value||undefined,gender:document.getElementById('prof_gen').value||undefined,preferredBranch:document.getElementById('prof_branch').value||undefined};const name=document.getElementById('prof_name').value.trim();const phone=document.getElementById('prof_phone').value.trim();try{const r=await fetch(`${API}/auth/profile`,{method:'PUT',headers:hdrs(),body:JSON.stringify({profile,name,phone})});const d=await r.json();if(d.success){CU=d.user;localStorage.setItem('user',JSON.stringify(CU));renderUser(CU);setAlert('prof-alert','Profile saved! Dashboard updated.','success');}else setAlert('prof-alert',d.message||'Save failed','error');}catch(e){setAlert('prof-alert','Server error','error');}}
+
+  function logout(){localStorage.removeItem('token');localStorage.removeItem('user');window.location.href='login.html';}
+</script>
+</body>
+</html>
